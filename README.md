@@ -1,18 +1,15 @@
-# Low-Rank Solver for the Boltzmann Equation
+# Dynamical Low-Rank Solver for the Boltzmann Equation
 
-This project is a Python implementation of a low-rank solver for the 2D Boltzmann equation, based on the methods described in the paper: ["A fast spectral method for the Boltzmann collision operator for all ranges of interactions"](https://www.sciencedirect.com/science/article/pii/S002199912500395X) and similar low-rank approximation techniques.
+This project is a simplified Python implementation of the numerical methods described in the academic paper: **"Asymptotic-preserving dynamical low-rank method for the stiff nonlinear Boltzmann equation"**.
 
+[**[Link to the paper on ScienceDirect]**](https://www.sciencedirect.com/science/article/pii/S002199912500395X)
 
-## Project Goal
+The code was personally refactored from the original MATLAB research code into a structured and more accessible Python application. 
 
-The primary goal was to convert a functional but monolithic research script into a clean, maintainable, and user-friendly Python package suitable for a software engineering portfolio. This showcases the ability to:
-- Understand and work with complex scientific algorithms.
-- Structure code logically using modules and clear separation of concerns.
-- Write readable, documented, and reusable code.
-- Create a simple command-line interface (CLI) for running simulations.
-- Manage project dependencies effectively.
-
+---
 ## Project Structure
+
+The monolithic research script was reorganized into a clean, modular structure that separates distinct functionalities for improved clarity and maintainability.
 
 ```
 dlr-boltzmann-solver/
@@ -23,11 +20,16 @@ dlr-boltzmann-solver/
 │   ├── solvers.py            # Main solver functions (Full and DLR)
 │   └── visualization.py      # Plotting and results visualization
 │
+├── tests/
+│   ├── test_initial_conditions.py
+│   └── test_numerics.py
+│
 ├── main.py                     # Main script with CLI to run simulations
 ├── requirements.txt            # Project dependencies
 └── README.md                   # This file
 ```
 
+---
 ## Setup and Installation
 
 1.  **Clone the repository:**
@@ -36,7 +38,7 @@ dlr-boltzmann-solver/
     cd dlr-boltzmann-solver
     ```
 
-2.  **Create a virtual environment (recommended):**
+2.  **Create and activate a virtual environment (recommended):**
     ```bash
     python -m venv venv
     source venv/bin/activate  # On Windows, use `venv\Scripts\activate`
@@ -47,34 +49,41 @@ dlr-boltzmann-solver/
     pip install -r requirements.txt
     ```
 
+---
 ## How to Run a Simulation
 
-You can run the simulation from the command line using `main.py`. The script uses `argparse` to accept different parameters.
+The simulation is controlled via the command line from the project's root directory.
 
-**Example 1: Run both the Full and DLR solvers for the 'sin' problem.**
-
+**Example 1: Run both the Full and the DLR solvers with default settings.**
 ```bash
-python main.py
+python main.py --methods full dlr
 ```
 
-**Example 2: Run only the DLR solver with a rank of 8 and a max time of 0.2.**
-
+**Example 2: Run only the DLR solver with a specific rank of 8 and a max time of 0.2.**
 ```bash
-python main.py --methods dlr-xl --rank 8 --tmax 0.2
+python main.py --methods dlr --rank 8 --tmax 0.2
 ```
 
-**Example 3: Run the 'shock' problem.**
-
+**Example 3: Run the simulation for the 'shock' problem instead of the default 'sin' problem.**
 ```bash
 python main.py --problem shock
 ```
+Output plots will be saved in the `simulation_results/` directory.
 
-The output plots (`rho_comparison.png`, `u_comparison.png`, `T_comparison.png`) will be saved in the `simulation_results/` directory.
+---
+## Testing 🧪
 
-### Sample Output
+This project uses `pytest` for unit testing to ensure the reliability of core numerical and setup functions.
 
-Here is a sample plot showing the comparison of density (ρ) between the full solver and the DLR approximation.
+To run the test suite, execute the following command from the root directory:
+```bash
+python -m pytest -v
+```
+All tests should pass, confirming that the fundamental components of the code are working as expected.
 
-*(You would insert one of your generated images here, e.g., `simulation_results/rho_comparison.png`)*
+---
+## Sample Output
+
+The script generates plots comparing the macroscopic quantities (density, velocity, temperature) calculated by the different methods.
 
 ![Density Comparison](simulation_results/rho_comparison.png)
